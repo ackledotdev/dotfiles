@@ -297,10 +297,12 @@ untiny() {
 
 # load tools
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-#[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-# This ^ loads nvm bash_completion
+# fnm
+FNM_PATH="/home/ackle/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+	export PATH="$FNM_PATH:$PATH"
+	eval "$(fnm env --shell bash)"
+fi
 
 eval "$(pay-respects bash --alias fuck)"
 eval "$(ngm shell)"
@@ -316,10 +318,3 @@ eval "$(zoxide init bash)"
 
 # return success no matter what
 true
-
-# fnm
-FNM_PATH="/home/ackle/.local/share/fnm"
-if [ -d "$FNM_PATH" ]; then
-	export PATH="$FNM_PATH:$PATH"
-	eval "$(fnm env --shell bash)"
-fi
