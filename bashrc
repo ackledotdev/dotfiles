@@ -298,7 +298,7 @@ untiny() {
 # load tools
 
 # fnm
-FNM_PATH="/home/ackle/.local/share/fnm"
+FNM_PATH="$HOME/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
 	export PATH="$FNM_PATH:$PATH"
 	eval "$(fnm env --shell bash)"
