@@ -6,6 +6,10 @@
 # Created: November 07, 2026
 # License: MIT
 
+if [[ "$1" == "nosign" ]]; then
+	NOSIGN=1
+fi
+
 git add *
 
 changed_files=$(git diff --staged --name-only --ignore-submodules)
@@ -18,10 +22,16 @@ fi
 m1="cli: $(date +%Y-%m-%d) - $(wc -l <<< $changed_files) file(s) changed"
 m2="updates to: ${changed_files//$'\n'/', '}"
 
-git commit -S -m "$m1" -m "$m2"
+GIT_COMMIT_CMD=(git commit -m "$m1" -m "$m2")
+if [[ -z $NOSIGN ]]; then
+	GIT_COMMIT_CMD += "-S"
+else
+	echo "Not signing commit"
+fi
 
 echo "$m2"
 
 git push -q
 
-echo "Pushed to branch $(git branch --show-current) of remote $(git remote get-url origin)"
+echo 	"Pushed to branch $(git branch --show-current)" \
+	"of remote $(git remote get-url origin)"

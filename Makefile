@@ -3,6 +3,7 @@ help:
 	@echo 'make install      install the dotfiles'
 	@echo 'make check        style check the files'
 	@echo 'make save         commit and push dotfiles if modified'
+	@echo 'make save-nosign  commit without signing and push dotfiles if modified'
 
 .PHONY: check
 check:
@@ -16,6 +17,10 @@ install:
 .PHONY: save
 save:
 	./commit_push.bash
+
+.PHONY: save-nosign
+save-nosign:
+	./commit_push.bash nosign
 
 # install-ext is to be run from the ext_install shellscript.
 # This adds a flag to the install script so it prompts
