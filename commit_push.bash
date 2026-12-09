@@ -24,10 +24,13 @@ m2="updates to: ${changed_files//$'\n'/', '}"
 
 GIT_COMMIT_CMD=(git commit -m "$m1" -m "$m2")
 if [[ -z $NOSIGN ]]; then
-	GIT_COMMIT_CMD += "-S"
+	echo "Signing commit"
 else
 	echo "Not signing commit"
+	GIT_COMMIT_CMD+=("--no-gpg-sign")
 fi
+
+"${GIT_COMMIT_CMD[@]}"
 
 echo "$m2"
 
