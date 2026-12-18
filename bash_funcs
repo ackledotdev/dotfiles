@@ -9,7 +9,7 @@ vw () {
 # bw <command>
 bw () {
 	bat $(which $1)
-} 
+}
 
 # Long-form `ls` on an executable in PATH.
 # llw <command>
