@@ -2,7 +2,9 @@
 
 RIN=662128785
 
-export PWR_CFG_DIR=/sys/class/power_supply/
+#export PWR_CFG_DIR=/sys/class/power_supply/
+
+NIRI_KDL=~/.config/niri/config.kdl
 
 # Aliases
 
@@ -82,6 +84,7 @@ alias src='source ~/.bash_profile'
 
 # Niri
 alias vnk='vi ~/.config/niri/config.kdl'
+alias cnk='code ~/.config/niri/config.kdl'
 alias nv='niri validate'
 alias nms='niri msg windows'
 
