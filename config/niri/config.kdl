@@ -85,6 +85,10 @@ output "DP-3" {
     position x=1920 y=-1080
 }
 
+output "HDMI-A-1" {
+    mode "2288x1430@61.015"
+}
+
 recent-windows {
     debounce-ms 750
 

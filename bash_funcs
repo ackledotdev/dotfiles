@@ -9,7 +9,7 @@ vw () {
 # bw <command>
 bw () {
 	bat $(which $1)
-}
+} 
 
 # Long-form `ls` on an executable in PATH.
 # llw <command>
@@ -71,6 +71,13 @@ dhsh () {
 # fcp <file>
 fcp () {
 	[[ -f $1 ]] && wl-copy < $1 || echo "Invalid file"
+}
+
+# Copy the contents of an executable in PATH.
+# Requires a Wayland session. Can be modified for X.
+# cpw <command>
+cpw () {
+	fcp $(which $1)
 }
 
 # `cd` and then `ls`.
