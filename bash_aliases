@@ -64,7 +64,7 @@ alias l.='ls -d .* --color=auto'
 alias la='ls -A'
 alias ll='ls -l'
 alias lla='ls -lA'
-alias ls='ls --color=auto'
+alias ls='ls --color'
 
 # Node.js
 alias nr='npm run'
