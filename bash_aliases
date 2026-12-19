@@ -11,7 +11,7 @@ NIRI_KDL=~/.config/niri/config.kdl
 alias eb='exec bash'
 
 DPSFMT='table {{.Names}}\t{{.Image}}\t{{.CreatedAt}}\t{{.Status}}\t{{.Ports}}'
-alias dps='docker ps --format $DPSFMT'
+alias dps="docker ps --format '$DPSFMT'"
 
 alias si='sudo -i'
 
