@@ -42,7 +42,7 @@ dotfiles=(
 	# vim
 )
 
-# Custom not-(~/.*) dotfiles
+# Stuff in ~/.config
 declare -a configs=(
 	"fastfetch/config.jsonc"
 	"foot/foot.ini"
@@ -54,15 +54,31 @@ declare -a configs=(
 	"systemd/user/tpnoisie.service"
 )
 
+# Anything else not covered above
+declare -a misc_configs=(
+	".local/state/noctalia/settings.toml"
+)
+
 if [[ -n $EXTERNAL_INSTALL ]]; then
 	echo && echo -e "The following files will be installed to $HOME:$C_LIME"
+
+	# $dotfiles	~/.*
 	for f in "${dotfiles[@]}"; do
 		echo "  ~/.$f"
 	done
+
 	printf "%b" "$NO_FORMAT$C_AQUA"
+	# $configs	~/.config/*
 	for f in "${configs[@]}"; do
 		echo "  ~/.config/$f"
 	done
+
+	printf "%b" "$NO_FORMAT$C_PINK"
+	# $misc_configs	~/* (anything else
+	for f in "${misc_configs[@]}"; do
+		echo "  ~/$f"
+	done
+
 	echo -e "${NO_FORMAT}${F_BOLD}Any existing" \
 					"files will be overwritten.${NO_FORMAT}"
 
@@ -86,16 +102,25 @@ if [[ -n $EXTERNAL_INSTALL ]]; then
 	fi
 fi
 
+# ~/.*, $dotfiles
 for f in "${dotfiles[@]}"; do
-	[[ -d ~/.$f && ! -L ~/.$f ]] && rm -r ~/."$f"
+	[[ -d ~/."$f" && ! -L ~/."$f" ]] && rm -r ~/."$f"
 	symlink "$PWD/$f" ~/."$f"
 done
 
+# $configs	~/.config/*
 for f in "${configs[@]}"; do
-	[[ -d ~/.config/$f && ! -L ~/.config/$f ]] \
+	[[ -d ~/.config/"$f" && ! -L ~/.config/"$f" ]] \
 		&& rm -r ~/.config/"$f"
 	mkdir -p ~/.config/"$(dirname "$f")"
 	symlink "$PWD/config/$f" ~/.config/"$f"
+done
+
+# $misc_configs	~/* (anything else
+for f in "${misc_configs[@]}"; do
+	[[ -d ~/"$f" && ! -L ~/"$f" ]] && rm -r ~/"$f"
+	mkdir -p ~/"$(dirname "$f")"
+	symlink "$PWD/misc/$f" ~/"$f"
 done
 
 # Setup bics
