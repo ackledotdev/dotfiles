@@ -6,7 +6,18 @@ enabled = true
 [bar.default]
 capsule_thickness = 0.73999998718500137
 center = [ "workspaces" ]
-end = [ "tray", "media", "notifications", "group:g1", "group:g2", "brightness", "battery", "control-center", "session" ]
+end = [
+    "tray",
+    "media",
+    "notifications",
+    "group:g1",
+    "group:g2",
+    "brightness",
+    "battery",
+    "control-center",
+    "session",
+    "brightness"
+]
 layer = "auto"
 start = [ "clock", "wallpaper", "clipboard", "sysmon", "active_window" ]
 widget_spacing = 12
@@ -44,7 +55,6 @@ widget_spacing = 12
 warning_threshold = 30
 
 [bluetooth]
-connect_when_enabled = true
 connection_notifications = true
 
 [brightness]
@@ -221,13 +231,13 @@ directory_light = "~/Pictures/wallpapers/light"
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/ackle/Pictures/wallpapers/grand_canyon_1.jpg"
+    path = "/home/ackle/Pictures/wallpapers/fedora_black_table.jpg"
 
     [wallpaper.last]
-    path = "/home/ackle/Pictures/wallpapers/grand_canyon_1.jpg"
+    path = "/home/ackle/Pictures/wallpapers/fedora_black_table.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/ackle/Pictures/wallpapers/grand_canyon_1.jpg"
+    path = "/home/ackle/Pictures/wallpapers/fedora_black_table.jpg"
 
     [[wallpaper.favorite]]
     path = "/home/ackle/Pictures/wallpapers/fedora_black_table.jpg"
@@ -263,6 +273,9 @@ show_label = true
 
 [widget.brightness]
 capsule = true
+
+    [widget.brightness.actions]
+    right = "brightness-set 0.01"
 
 [widget.clipboard]
 capsule = true

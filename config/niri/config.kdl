@@ -751,13 +751,13 @@ binds {
 		spawn "noctalia" "msg" "session" "lock-and-suspend";
 	}
 
-	/*Mod+Shift+M repeat=false hotkey-overlay-title="System monitor" {
-		spawn "noctalia" "msg" "systemMonitor" "toggle";
+	Mod+Shift+M repeat=false hotkey-overlay-title="System monitor" {
+		spawn "noctalia" "msg" "panel-toggle" "control-center" "system";
 	}
 
 	Mod+Ctrl+M repeat=false hotkey-overlay-title="System monitor" {
-		spawn "noctalia" "msg" "calendar" "toggle";
-	}*/
+		spawn "noctalia" "msg" "panel-toggle" "control-center" "calendar";
+	}
 
 	// Audio Controls
 	//XF86AudioRaiseVolume allow-when-locked=true {
